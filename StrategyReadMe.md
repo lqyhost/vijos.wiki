@@ -1,8 +1,11 @@
 查询帮助的方法
 ============
 在安装了kungfu开源交易系统的环境下，可以使用wingchun help来获取python策略的帮助。
+
 其中包括行情交易柜台连接方式（之一），python策略运行命令
+
 直接读写策略持仓的方法以及实时获取策略下单、成交以及交易统计数据的方法
+
 ```
 wingchun md ${gateway_name} // run market data engine on gateway_name (eg: ctp)
 wingchun td ${gateway_name} // run trade engine on gateway_name (eg: ctp)
@@ -33,6 +36,7 @@ wingchun help report   // help "wingchun report" usage
 * 策略完成调用完初始化以后，如果注册了交易柜台且交易柜台连接正常，首先会收到一次request_id等于-1的持仓回报，如果之前策略有运行过，则传回上次策略交易结束的持仓，如果策略是首次运行，会收到一个None持仓。如果交易柜台没有启动或者意外退出了，则不会收到request_id等于-1的持仓回报。使用该项可以辅助确认策略是在交易柜台连接正常的情况下才运行。  
 * 交易触发可以有行情触发，时间触发和混合触发三种方式，行情触发可以通过ticker行情和bar行情触发，这两种行情都可以通过在初始化时订阅实现
 * 交易逻辑如果要通过报单交易情况来处理，可以添加在报单返回和成交返回函数中。
+
 * 策略底层会根据成交回报更新策略持仓，可以随时通过get_pos获得
 
 策略基本回调实现示例
