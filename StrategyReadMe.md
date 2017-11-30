@@ -31,7 +31,7 @@ wingchun help report   // help "wingchun report" usage
 .  / \   / \   | \  /) |    ( \  /o\  / )    |   (\  / |   / \   / \  .
 .......................................................................
 ```
-策略封装了内部过程，只将初始化函数、持仓返回函数、行情返回函数、报单返回函数、成交返回函数以及错误返回函数暴露给用户。  
+策略封装了内部过程，只将初始化函数、持仓返回函数、行情返回函数、报单返回函数、成交返回函数以及错误返回函数暴露给用户。
 * 用户可以在初始化函数中完成自己需要的初始化操作，一般这部分操作包括，注册行情柜台和交易柜台，订阅行情，添加回调函数，设置自定义变量等。  
 * 策略完成调用完初始化以后，如果注册了交易柜台且交易柜台连接正常，首先会收到一次request_id等于-1的持仓回报，如果之前策略有运行过，则传回上次策略交易结束的持仓，如果策略是首次运行，会收到一个None持仓。如果交易柜台没有启动或者意外退出了，则不会收到request_id等于-1的持仓回报。使用该项可以辅助确认策略是在交易柜台连接正常的情况下才运行。  
 * 交易触发可以有行情触发，时间触发和混合触发三种方式，行情触发可以通过ticker行情和bar行情触发，这两种行情都可以通过在初始化时订阅实现
@@ -110,11 +110,11 @@ def on_rtn_order(context, rtn_order, order_id, source, rcv_time):
                      order_id, rtn_order.InstrumentID, rtn_order.VolumeTraded, rtn_order.VolumeTotal, 
                      rtn_order.Direction, rtn_order.OffsetFlag, rtn_order.OrderStatus)")
 ```
-成交回报函数
-本函数在下单以后，订单在交易所被撮合有成交的时候被执行，示例中只是将收到的信息打印出来了，用户可以根据自己的需求定义处理逻辑
-rtn_order数据结构LFRtnOrderField可以使用"wingchun help class"命令查看
-order_id与执行下单函数返回的rid相同，可以用于判断返回是来自哪个下单。
-策略内部处理保证了在多策略的情况下，一个策略只会收到自己下出的订单的下单回报
+成交回报函数  
+本函数在下单以后，订单在交易所被撮合有成交的时候被执行，示例中只是将收到的信息打印出来了，用户可以根据自己的需求定义处理逻辑  
+rtn_order数据结构LFRtnOrderField可以使用"wingchun help class"命令查看  
+order_id与执行下单函数返回的rid相同，可以用于判断返回是来自哪个下单。  
+策略内部处理保证了在多策略的情况下，一个策略只会收到自己下出的订单的下单回报  
 ```
 def on_rtn_trade(context, rtn_trade, order_id, source, rcv_time):
     context.log_info("[RTN_TRADE] (RID){} (T){} (P){} (V){} (D){} (O){}".format(rtn_trade.InstrumentID,
